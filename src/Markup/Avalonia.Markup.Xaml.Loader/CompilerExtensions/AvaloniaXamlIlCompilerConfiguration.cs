@@ -1,3 +1,4 @@
+using Avalonia.Markup.Xaml.XamlIl.CompilerExtensions.Transformers;
 using XamlX.Transform;
 using XamlX.TypeSystem;
 
@@ -5,9 +6,14 @@ namespace Avalonia.Markup.Xaml.XamlIl.CompilerExtensions
 {
     class AvaloniaXamlIlCompilerConfiguration : TransformerConfiguration
     {
+        private AvaloniaXamlIlWellKnownTypes? _avaloniaTypes;
+
         public XamlIlClrPropertyInfoEmitter ClrPropertyEmitter { get; }
         public XamlIlPropertyInfoAccessorFactoryEmitter AccessorFactoryEmitter { get; }
         public XamlIlTrampolineBuilder TrampolineBuilder { get; }
+
+        // Resolving these scans every referenced assembly, so all documents in a compilation share one instance.
+        public AvaloniaXamlIlWellKnownTypes AvaloniaTypes => _avaloniaTypes ??= new AvaloniaXamlIlWellKnownTypes(this);
 
         public AvaloniaXamlIlCompilerConfiguration(
             IXamlTypeSystem typeSystem,
