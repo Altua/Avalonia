@@ -361,27 +361,15 @@ namespace Avalonia.Markup.Xaml.XamlIl.CompilerExtensions.Transformers
     static class AvaloniaXamlIlWellKnownTypesExtensions
     {
         public static AvaloniaXamlIlWellKnownTypes GetAvaloniaTypes(this AstTransformationContext ctx)
-        {
-            if (ctx.TryGetItem<AvaloniaXamlIlWellKnownTypes>(out var rv))
-                return rv;
-            ctx.SetItem(rv = new AvaloniaXamlIlWellKnownTypes(ctx.Configuration));
-            return rv;
-        }
+            => GetAvaloniaTypes(ctx.Configuration);
 
         public static AvaloniaXamlIlWellKnownTypes GetAvaloniaTypes(this XamlEmitContext<IXamlILEmitter, XamlILNodeEmitResult> ctx)
-        {
-            if (ctx.TryGetItem<AvaloniaXamlIlWellKnownTypes>(out var rv))
-                return rv;
-            ctx.SetItem(rv = new AvaloniaXamlIlWellKnownTypes(ctx.Configuration));
-            return rv;
-        }
+            => GetAvaloniaTypes(ctx.Configuration);
 
         public static AvaloniaXamlIlWellKnownTypes GetAvaloniaTypes(this AstGroupTransformationContext ctx)
-        {
-            if (ctx.TryGetItem<AvaloniaXamlIlWellKnownTypes>(out var rv))
-                return rv;
-            ctx.SetItem(rv = new AvaloniaXamlIlWellKnownTypes(ctx.Configuration));
-            return rv;
-        }
+            => GetAvaloniaTypes(ctx.Configuration);
+
+        private static AvaloniaXamlIlWellKnownTypes GetAvaloniaTypes(TransformerConfiguration configuration)
+            => ((AvaloniaXamlIlCompilerConfiguration)configuration).AvaloniaTypes;
     }
 }
